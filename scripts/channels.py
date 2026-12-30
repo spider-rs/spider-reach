@@ -16,7 +16,8 @@ NAMES = {
     "web": "Web", "github": "GitHub", "youtube": "YouTube", "linkedin": "LinkedIn",
     "hackernews": "Hacker News", "instagram": "Instagram", "reddit": "Reddit", "x": "X",
     "facebook": "Facebook", "tiktok": "TikTok", "bilibili": "Bilibili",
-    "xiaohongshu": "Xiaohongshu", "boss": "BOSS Zhipin",
+    "xiaohongshu": "Xiaohongshu", "boss": "BOSS Zhipin", "v2ex": "V2EX",
+    "xueqiu": "Xueqiu", "xiaoyuzhou": "Xiaoyuzhou",
 }
 
 

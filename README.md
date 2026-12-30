@@ -55,8 +55,16 @@ agents it finds on your computer and keeps their other servers.
 | Hacker News | Read a story with its comments | `reach hackernews item` |
 | Instagram | Read a public profile's bio line and counts | `reach instagram profile` |
 | Reddit | Find threads through web search | `reach reddit search` |
+| Bilibili | Read a video's title, description and counts | `reach bilibili video` |
+| Bilibili | Search videos | `reach bilibili search` |
+| V2EX | List today's most discussed topics | `reach v2ex hot` |
+| V2EX | Read a topic | `reach v2ex topic` |
+| V2EX | Read the replies to a topic | `reach v2ex replies` |
+| Xueqiu | Read a stock's price and figures | `reach xueqiu quote` |
+| Xiaoyuzhou | List a podcast's recent episodes | `reach xiaoyuzhou podcast` |
+| Xiaoyuzhou | Read an episode's notes | `reach xiaoyuzhou episode` |
 
-Not working yet: Reddit thread, Reddit subreddit, X post, X profile, X search, Facebook page, TikTok profile, Bilibili video, Xiaohongshu note, BOSS Zhipin search.
+Not working yet: Reddit thread, Reddit subreddit, X post, X profile, X search, Facebook page, TikTok profile, Xiaohongshu note, BOSS Zhipin search.
 <!-- channels:end -->
 
 Run `spider-agent reach channels` for the list your version has. A sign-in page or a human
