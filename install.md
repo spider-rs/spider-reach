@@ -13,7 +13,7 @@ export PATH="$HOME/.local/bin:$PATH"
 spider-agent --version
 ```
 
-You need 0.9.1 or later. If an older version is installed, run `spider-agent update`.
+You need 0.9.2 or later. If an older version is installed, run `spider-agent update`.
 
 ## 2. Read a first page
 
