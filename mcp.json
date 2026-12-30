@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "spider-reach": { "command": "spider-agent", "args": ["mcp"] }
+  }
+}

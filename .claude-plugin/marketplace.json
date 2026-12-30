@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "spider-reach",
+  "description": "Let your coding agent read the web through a remote browser.",
+  "owner": { "name": "Spider", "email": "support@spider.cloud" },
+  "plugins": [
+    {
+      "name": "spider-reach",
+      "source": "./",
+      "description": "Search the web and read GitHub, YouTube, LinkedIn, Hacker News and any link through a remote browser.",
+      "category": "web",
+      "license": "MIT"
+    }
+  ]
+}
