@@ -17,14 +17,14 @@ A new shell does not keep the `export` line. If a later step says `command not f
 the program as `"$HOME/.local/bin/spider-agent"`. If the folder was not on the person's PATH,
 offer to add the `export` line to their shell profile, so they can run the commands too.
 
-You need 0.9.2 or later. If an older version is installed, run `spider-agent update`.
+You need 0.10.0 or later. If an older version is installed, run `spider-agent update`.
 
 ## 2. Read a first page
 
-This needs no account.
+This needs no account. It reads the start of a talk on YouTube.
 
 ```bash
-spider-agent scrape https://example.com
+spider-agent reach youtube transcript https://youtu.be/arj7oStGLkU --max-tokens 800
 ```
 
 Show the person the first lines. If the service asks for a sign-in, go to step 3.

@@ -1,13 +1,13 @@
 # Spider Reach
 
-Give your coding agent the web: search, GitHub, YouTube, LinkedIn, Hacker News and any page
-you can link to. Every page opens in a remote browser at [Spider Cloud](https://spider.cloud),
-so nothing runs in the browser on your computer, and you can watch it live in your terminal.
+Give your coding agent the web: search, YouTube, Reddit, X, GitHub, LinkedIn, Hacker News and
+any page you can link to. Pages load at [Spider Cloud](https://spider.cloud), in a remote
+browser when they need one, so nothing opens in the browser on your computer. You can also
+watch a page live in your terminal.
 
-![Claude and Codex each search Hacker News in a remote browser, drawn in two terminals](media/agents.gif)
+![Claude Code reads a talk on YouTube with spider-agent and answers with the quote and the minute](media/talk.gif)
 
-Claude and Codex each got the same task and their own remote browser. This recording uses a
-short script on Spider's browser API. `spider-agent watch` draws the same view.
+Claude Code on the 0.10.0 release. The waits are shortened, and the output is as it came.
 
 ## Start
 
@@ -25,7 +25,7 @@ To do it yourself:
 ```bash
 curl -fsSL https://spider.cloud/install/spider-agent.sh | sh
 export PATH="$HOME/.local/bin:$PATH"
-spider-agent scrape https://example.com
+spider-agent reach youtube transcript https://youtu.be/arj7oStGLkU --max-tokens 800
 spider-agent login
 spider-agent setup
 ```
@@ -45,32 +45,69 @@ agents it finds on your computer and keeps their other servers.
 | GitHub | List the open issues of a repository | `reach github issues` |
 | GitHub | Read a repository's README | `reach github repo` |
 | GitHub | Search repositories | `reach github search` |
-| YouTube | Read a video's captions. Many videos return none today | `reach youtube transcript` |
-| YouTube | List a channel's recent videos | `reach youtube channel` |
+| YouTube | Read a video's title, channel, date, views and description | `reach youtube video` |
+| YouTube | Read what is said in a video, with times | `reach youtube transcript` |
 | YouTube | Search videos | `reach youtube search` |
-| YouTube | Read a video's title and description | `reach youtube video` |
-| LinkedIn | Read a public company page | `reach linkedin company` |
-| LinkedIn | Search public job listings | `reach linkedin jobs` |
-| Hacker News | Read the front page | `reach hackernews front` |
-| Hacker News | Read a story with its comments | `reach hackernews item` |
-| Instagram | Read a public profile's bio line and counts | `reach instagram profile` |
+| YouTube | List a channel's recent videos | `reach youtube channel` |
+| YouTube | List the videos in a playlist | `reach youtube playlist` |
+| YouTube | List the videos under a hashtag | `reach youtube tag` |
+| YouTube | List a channel's shorts, streams, playlists, shows or courses by link, or search in it | `reach youtube list` |
+| Reddit | Read one comment by its link | `reach reddit comment` |
+| Reddit | Read a post with its votes and comment count | `reach reddit post` |
+| Reddit | List a subreddit's posts with their text | `reach reddit subreddit` |
 | Reddit | Find threads through web search | `reach reddit search` |
+| X | Read a post | `reach x post` |
+| X | Find accounts and some posts through web search | `reach x search` |
+| LinkedIn | Read a job listing | `reach linkedin job` |
+| LinkedIn | Search job listings, in a place after a comma | `reach linkedin jobs` |
+| LinkedIn | Read a company and its recent posts | `reach linkedin company` |
+| LinkedIn | Read a public profile and its recent posts | `reach linkedin profile` |
+| LinkedIn | Read a post with its first comments | `reach linkedin post` |
+| LinkedIn | Find people, companies and posts through web search | `reach linkedin search` |
+| Instagram | Read a post or a reel: its caption and counts | `reach instagram post` |
+| Instagram | Read a public profile's counts and recent posts | `reach instagram profile` |
+| Instagram | Find accounts and posts through web search | `reach instagram search` |
+| TikTok | Read a profile's counts and recent videos | `reach tiktok profile` |
+| TikTok | List the top videos with a hashtag | `reach tiktok tag` |
+| TikTok | Find accounts and videos through web search | `reach tiktok search` |
+| Facebook | Read a public post or a video's text | `reach facebook post` |
+| Facebook | Read a page and its recent posts | `reach facebook page` |
+| Facebook | Find pages and posts through web search | `reach facebook search` |
+| Hacker News | List the stories on the front page | `reach hackernews front` |
+| Hacker News | Read a story with its comments | `reach hackernews item` |
+| Hacker News | Search stories | `reach hackernews search` |
 | Bilibili | Read a video's title, description and counts | `reach bilibili video` |
+| Bilibili | List today's popular videos | `reach bilibili hot` |
 | Bilibili | Search videos | `reach bilibili search` |
 | V2EX | List today's most discussed topics | `reach v2ex hot` |
+| V2EX | List the newest topics in a node | `reach v2ex node` |
 | V2EX | Read a topic | `reach v2ex topic` |
 | V2EX | Read the replies to a topic | `reach v2ex replies` |
+| V2EX | Read a member's profile | `reach v2ex profile` |
 | Xueqiu | Read a stock's price and figures | `reach xueqiu quote` |
+| Xueqiu | Find stocks and posts through web search | `reach xueqiu search` |
 | Xiaoyuzhou | List a podcast's recent episodes | `reach xiaoyuzhou podcast` |
 | Xiaoyuzhou | Read an episode's notes | `reach xiaoyuzhou episode` |
+| Xiaohongshu | Read a note with its counts and tags | `reach xiaohongshu note` |
+| Xiaohongshu | Read a profile and the titles of its notes | `reach xiaohongshu profile` |
+| Xiaohongshu | Find notes through web search | `reach xiaohongshu search` |
+| BOSS Zhipin | Find job pages through web search | `reach boss search` |
 
-Not working yet: Reddit thread, Reddit subreddit, X post, X profile, X search, Facebook page, TikTok profile, Xiaohongshu note, BOSS Zhipin search.
+Not working yet: Reddit thread, X profile, LinkedIn school, Instagram tag, TikTok video, Facebook group, BOSS Zhipin jobs.
 <!-- channels:end -->
 
 Run `spider-agent reach channels` for the list your version has. A sign-in page or a human
-check comes back as an error that says so, not as the page.
+check comes back as an error that says so, not as the page. A page can be a stored copy from
+the last 10 minutes. Add `--max-age 0` to load it now.
+
+You get all of a page's text. Add `--max-tokens 8000` to stop after its first part, or
+`--limit 10` for the first entries of a list.
 
 ## Ask for it in plain words
+
+> What does this talk say about putting things off? https://youtu.be/arj7oStGLkU
+
+> What is r/rust discussing today? Link each post.
 
 > Find three Rust web crawlers on GitHub. Compare their open issues and link each source.
 
@@ -82,21 +119,24 @@ Your agent picks the command. These are the ones it runs:
 
 ```bash
 spider-agent reach read https://github.com/tokio-rs/tokio
-spider-agent reach youtube search "rust web crawler"
-spider-agent reach linkedin jobs "rust engineer"
+spider-agent reach youtube transcript https://youtu.be/arj7oStGLkU
+spider-agent reach reddit subreddit rust
+spider-agent reach linkedin jobs "rust engineer, berlin"
 ```
 
 ## Read a whole list
 
-Put one link per line in a file. Results stream back one JSON object per line, and the last
-line reports how many pages were served and refused, and the credits they cost.
+Put one link per line in a file. Several are read at a time, and the results stream back in
+the order of your list, one JSON object per line. The last line reports how many pages were
+served and refused, and the credits they cost.
 
 ```bash
 spider-agent reach read --urls-from links.txt --ndjson > pages.ndjson
 ```
 
-Add `--budget` to stop new requests at a number of credits. The browsers are ours, so a
-longer list does not need a bigger computer.
+Add `--budget` to stop at a number of credits. The links are then read one at a time, and no
+new page starts once the budget is spent. The browsers are ours, so a longer list does not
+need a bigger computer.
 
 ## Watch the browser
 
@@ -105,6 +145,11 @@ spider-agent watch https://news.ycombinator.com
 ```
 
 The page draws in your terminal. Click, scroll and type in it. Press Ctrl-C to end it.
+
+![Claude and Codex each search Hacker News in a remote browser, drawn in two terminals](media/agents.gif)
+
+Here Claude and Codex each got the same task and their own remote browser. The recording uses a
+short script on Spider's browser API, and `spider-agent watch` draws the same view.
 
 ## Choose the IP address
 

@@ -1,6 +1,6 @@
 ---
 name: spider-reach
-description: Read the live web through a remote browser. Use when the person asks to search the web, read a link, look at a GitHub repo or issue, find YouTube videos, read a LinkedIn company or job listings, read Hacker News, or read a long list of links. Also use when they want to watch a browser work or let you read a site they sign in to.
+description: Read the live web through a remote browser. Use when the person asks to search the web, read a link, look at a GitHub repo or issue, find a YouTube video or read what is said in it, read a post, profile or community on Reddit, X, LinkedIn, Instagram, TikTok or Facebook, read Hacker News, or read a long list of links. Also use when they want to watch a browser work or let you read a site they sign in to.
 ---
 
 # Spider Reach
@@ -12,7 +12,8 @@ https://raw.githubusercontent.com/spider-rs/spider-reach/main/install.md.
 
 | The person wants | Run |
 | --- | --- |
-| A page from a link | `spider-agent reach read URL` |
+| A page, post or profile from a link | `spider-agent reach read URL` |
+| What is said in a video | `spider-agent reach youtube transcript URL` |
 | A web search | `spider-agent search "QUERY" --json` |
 | A site by name | `spider-agent reach CHANNEL ACTION "WORDS"` |
 | The list of sites and actions | `spider-agent reach channels` |
@@ -22,6 +23,17 @@ https://raw.githubusercontent.com/spider-rs/spider-reach/main/install.md.
 
 With the MCP server connected, `spider_reach`, `spider_search`, `spider_scrape` and
 `spider_crawl` do the same.
+
+Posts, profiles, videos and lists come back as named facts, such as author, time, link and
+text. A `note` says what is missing, such as the comments on a Reddit post. Tell the person
+when their question needs that part.
+
+A page can be a stored copy from the last 10 minutes. Add `--max-age 0` when the answer has to
+be true now, such as a price or a score.
+
+You get all of a page's text, and some pages are long. Add `--max-tokens 8000` when the first
+part is enough, or `--limit 10` for the first entries of a list. The cap is a ceiling: plain
+English comes to about a third of it. `[truncated N tokens]` at the end means there is more.
 
 ## Rules
 
