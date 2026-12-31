@@ -1,8 +1,8 @@
 {
   "name": "spider-reach",
   "displayName": "Spider Reach",
-  "description": "Search the web and read GitHub, YouTube, LinkedIn, Hacker News and any link through a remote browser. Needs the spider-agent program.",
-  "version": "0.9.2",
+  "description": "Search the web and read YouTube, Reddit, X, GitHub, LinkedIn, Hacker News and any link through a remote browser. Needs the spider-agent program.",
+  "version": "0.10.0",
   "author": { "name": "Spider", "email": "support@spider.cloud", "url": "https://spider.cloud/" },
   "homepage": "https://github.com/spider-rs/spider-reach",
   "repository": "https://github.com/spider-rs/spider-reach",
