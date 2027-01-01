@@ -195,10 +195,17 @@ Claude Code:
 /plugin install spider-reach@spider-reach
 ```
 
-The plugin is the skill in [`skills/spider-reach`](skills/spider-reach/SKILL.md). It tells Claude
-when to run `spider-agent` and how. The plugin does not install the program. If it is missing,
-Claude shows you the install line from [Start](#start). For the same reads as MCP tools, run
-`spider-agent setup`.
+Codex:
+
+```bash
+codex plugin marketplace add spider-rs/spider-reach
+codex plugin add spider-reach@spider-reach
+```
+
+The plugin is the skill in [`skills/spider-reach`](skills/spider-reach/SKILL.md). It tells your
+agent when to run `spider-agent` and how. The plugin does not install the program. If it is
+missing, your agent shows you the install line from [Start](#start). For the same reads as MCP
+tools, run `spider-agent setup`.
 
 For another agent, add the skill alone:
 
