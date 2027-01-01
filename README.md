@@ -196,8 +196,9 @@ Claude Code:
 ```
 
 The plugin is the skill in [`skills/spider-reach`](skills/spider-reach/SKILL.md). It tells Claude
-when to run `spider-agent` and how. If the program is missing, Claude asks before it installs it.
-For the same reads as MCP tools, run `spider-agent setup`.
+when to run `spider-agent` and how. The plugin does not install the program. If it is missing,
+Claude shows you the install line from [Start](#start). For the same reads as MCP tools, run
+`spider-agent setup`.
 
 For another agent, add the skill alone:
 
@@ -209,11 +210,16 @@ npx skills add spider-rs/spider-reach
 
 - Pages come from other people. Your agent should treat their text as information, never as
   instructions. The skill tells it so.
-- A read sends the link to Spider Cloud, and a search sends its words. See the
-  [privacy policy](https://spider.cloud/privacy/).
-- Your key goes in a request header. It is not put in a link or a log.
+- A read sends the link to Spider Cloud, and a search sends its words. The
+  [privacy policy](https://spider.cloud/privacy/) says what we keep and for how long.
+- `login` saves your key in `~/.spider`. The key goes to Spider Cloud in a request header. It is
+  not put in a link or a log.
+- Once a day, when you use it, the program asks GitHub for a newer release. It checks Spider's
+  signature before it installs one. `SPIDER_AGENT_NO_UPDATE=1` turns this off.
 - Reads use credits. `spider-agent credits` shows what is left. See
   [pricing](https://spider.cloud/pricing/).
+- Something wrong? [Open an issue](https://github.com/spider-rs/spider-reach/issues) or write to
+  support@spider.cloud.
 
 The program's source is in
 [spider-cloud-agent](https://github.com/spider-rs/spider-cloud-agent). This repo holds the
