@@ -30,8 +30,8 @@ spider-agent login
 spider-agent setup
 ```
 
-`login` opens Spider Cloud, where you create an account or sign in. `setup` connects the
-agents it finds on your computer and keeps their other servers.
+`login` opens Spider Cloud, where you create an account or sign in. `setup` gives the agents
+it finds on your computer the tools and the skill, and keeps their other servers.
 
 ## What your agent can read
 
@@ -204,10 +204,12 @@ codex plugin add spider-reach@spider-reach
 
 The plugin is the skill in [`skills/spider-reach`](skills/spider-reach/SKILL.md). It tells your
 agent when to run `spider-agent` and how. The plugin does not install the program. If it is
-missing, your agent shows you the install line from [Start](#start). For the same reads as MCP
-tools, run `spider-agent setup`.
+missing, your agent shows you the install line from [Start](#start).
 
-For another agent, add the skill alone:
+`spider-agent setup` adds the same skill, and the MCP tools with it. Use the plugin or `setup`
+for the skill, not both. If you have the plugin already, `setup` adds only the tools.
+
+For an agent that `setup` does not know, add the skill alone:
 
 ```bash
 npx skills add spider-rs/spider-reach
