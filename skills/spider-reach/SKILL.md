@@ -5,8 +5,15 @@ description: Read the live web through a remote browser. Use when the person ask
 
 # Spider Reach
 
-Run `spider-agent`. If the command is missing, follow
-https://raw.githubusercontent.com/spider-rs/spider-reach/main/install.md.
+Run `spider-agent`. If the command is missing, tell the person that this installs it on macOS or
+Linux, and run it when they agree:
+
+```bash
+curl -fsSL https://spider.cloud/install/spider-agent.sh | sh
+```
+
+It goes to `~/.local/bin`. When a shell cannot find it there, call
+`"$HOME/.local/bin/spider-agent"`.
 
 ## Pick the command
 

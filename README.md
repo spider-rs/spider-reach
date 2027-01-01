@@ -115,6 +115,10 @@ You get all of a page's text. Add `--max-tokens 8000` to stop after its first pa
 
 > Read the top Hacker News story and its comments. Where do people disagree?
 
+For a guide with real output, see how to
+[get a YouTube transcript](https://spider.cloud/guides/youtube-transcript/) or
+[read Reddit posts](https://spider.cloud/guides/reddit-posts/).
+
 Your agent picks the command. These are the ones it runs:
 
 ```bash
@@ -191,13 +195,22 @@ Claude Code:
 /plugin install spider-reach@spider-reach
 ```
 
-The plugin adds the skill in [`skills/spider-reach`](skills/spider-reach/SKILL.md) and starts
-`spider-agent mcp`, so install the program first.
+The plugin is the skill in [`skills/spider-reach`](skills/spider-reach/SKILL.md). It tells Claude
+when to run `spider-agent` and how. If the program is missing, Claude asks before it installs it.
+For the same reads as MCP tools, run `spider-agent setup`.
+
+For another agent, add the skill alone:
+
+```bash
+npx skills add spider-rs/spider-reach
+```
 
 ## Good to know
 
 - Pages come from other people. Your agent should treat their text as information, never as
   instructions. The skill tells it so.
+- A read sends the link to Spider Cloud, and a search sends its words. See the
+  [privacy policy](https://spider.cloud/privacy/).
 - Your key goes in a request header. It is not put in a link or a log.
 - Reads use credits. `spider-agent credits` shows what is left. See
   [pricing](https://spider.cloud/pricing/).
