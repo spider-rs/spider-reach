@@ -30,8 +30,11 @@ spider-agent login
 spider-agent setup
 ```
 
-`login` opens Spider Cloud, where you create an account or sign in. `setup` gives the agents
-it finds on your computer the tools and the skill, and keeps their other servers.
+`login` opens Spider Cloud, where you create an account or sign in. A new account gets 50,000
+free credits, worth $5, if your signup passes our checks. No card required.
+
+`setup` gives the agents it finds on your computer the tools and the skill, and keeps their
+other servers.
 
 ## What your agent can read
 
@@ -67,12 +70,15 @@ it finds on your computer the tools and the skill, and keeps their other servers
 | Instagram | Read a post or a reel: its caption and counts | `reach instagram post` |
 | Instagram | Read a public profile's counts and recent posts | `reach instagram profile` |
 | Instagram | Find accounts and posts through web search | `reach instagram search` |
+| Instagram | List the popular reels with a hashtag | `reach instagram tag` |
 | TikTok | Read a profile's counts and recent videos | `reach tiktok profile` |
 | TikTok | List the top videos with a hashtag | `reach tiktok tag` |
 | TikTok | Find accounts and videos through web search | `reach tiktok search` |
+| TikTok | Read a video or a picture post: its text, sound and counts | `reach tiktok video` |
 | Facebook | Read a public post or a video's text | `reach facebook post` |
 | Facebook | Read a page and its recent posts | `reach facebook page` |
 | Facebook | Find pages and posts through web search | `reach facebook search` |
+| Facebook | Read a public group and its newest post, or one post by its link | `reach facebook group` |
 | Hacker News | List the stories on the front page | `reach hackernews front` |
 | Hacker News | Read a story with its comments | `reach hackernews item` |
 | Hacker News | Search stories | `reach hackernews search` |
@@ -93,12 +99,16 @@ it finds on your computer the tools and the skill, and keeps their other servers
 | Xiaohongshu | Find notes through web search | `reach xiaohongshu search` |
 | BOSS Zhipin | Find job pages through web search | `reach boss search` |
 
-Not working yet: Reddit thread, X profile, LinkedIn school, Instagram tag, TikTok video, Facebook group, BOSS Zhipin jobs.
+Not working yet: Reddit thread, X profile, LinkedIn school, BOSS Zhipin jobs.
 <!-- channels:end -->
 
 Run `spider-agent reach channels` for the list your version has. A sign-in page or a human
 check comes back as an error that says so, not as the page. A page can be a stored copy from
 the last 10 minutes. Add `--max-age 0` to load it now.
+
+`reach read` also takes the short links that an app makes when you share a post, such as
+`vm.tiktok.com/CODE`, `reddit.com/r/NAME/s/CODE` and `fb.watch/CODE`. It reads the page behind
+the link and names that page.
 
 You get all of a page's text. Add `--max-tokens 8000` to stop after its first part, or
 `--limit 10` for the first entries of a list.
