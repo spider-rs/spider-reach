@@ -17,7 +17,7 @@ A new shell does not keep the `export` line. If a later step says `command not f
 the program as `"$HOME/.local/bin/spider-agent"`. If the folder was not on the person's PATH,
 offer to add the `export` line to their shell profile, so they can run the commands too.
 
-You need 0.10.0 or later. If an older version is installed, run `spider-agent update`.
+You need 0.10.1 or later. If an older version is installed, run `spider-agent update`.
 
 ## 2. Read a first page
 
@@ -56,24 +56,11 @@ spider-agent setup --dry-run
 spider-agent setup
 ```
 
-It keeps every other server that a client has. The client may need a restart.
+It adds the tools to each agent it finds, and a skill that tells the agent which command to
+run, so you still know it in the next session. It keeps every other server that a client
+has, and a skill that is already there. An agent that is open needs a restart to see both.
 
-Then ask the person if you may add the skill. It tells an agent which command to run, so you
-still know it in the next session. In Claude Code:
-
-```bash
-claude plugin marketplace add spider-rs/spider-reach
-claude plugin install spider-reach@spider-reach
-```
-
-In Codex:
-
-```bash
-codex plugin marketplace add spider-rs/spider-reach
-codex plugin add spider-reach@spider-reach
-```
-
-In another agent, run `npx skills add spider-rs/spider-reach`.
+If `setup` finds no agent, run `npx skills add spider-rs/spider-reach`. It knows more of them.
 
 ## 5. Prove that it works
 
