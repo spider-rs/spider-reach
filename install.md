@@ -58,6 +58,23 @@ spider-agent setup
 
 It keeps every other server that a client has. The client may need a restart.
 
+Then ask the person if you may add the skill. It tells an agent which command to run, so you
+still know it in the next session. In Claude Code:
+
+```bash
+claude plugin marketplace add spider-rs/spider-reach
+claude plugin install spider-reach@spider-reach
+```
+
+In Codex:
+
+```bash
+codex plugin marketplace add spider-rs/spider-reach
+codex plugin add spider-reach@spider-reach
+```
+
+In another agent, run `npx skills add spider-rs/spider-reach`.
+
 ## 5. Prove that it works
 
 ```bash
