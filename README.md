@@ -115,6 +115,10 @@ You get all of a page's text. Add `--max-tokens 8000` to stop after its first pa
 
 > Read the top Hacker News story and its comments. Where do people disagree?
 
+For a guide with real output, see how to
+[get a YouTube transcript](https://spider.cloud/guides/youtube-transcript/) or
+[read Reddit posts](https://spider.cloud/guides/reddit-posts/).
+
 Your agent picks the command. These are the ones it runs:
 
 ```bash
@@ -191,16 +195,38 @@ Claude Code:
 /plugin install spider-reach@spider-reach
 ```
 
-The plugin adds the skill in [`skills/spider-reach`](skills/spider-reach/SKILL.md) and starts
-`spider-agent mcp`, so install the program first.
+Codex:
+
+```bash
+codex plugin marketplace add spider-rs/spider-reach
+codex plugin add spider-reach@spider-reach
+```
+
+The plugin is the skill in [`skills/spider-reach`](skills/spider-reach/SKILL.md). It tells your
+agent when to run `spider-agent` and how. The plugin does not install the program. If it is
+missing, your agent shows you the install line from [Start](#start). For the same reads as MCP
+tools, run `spider-agent setup`.
+
+For another agent, add the skill alone:
+
+```bash
+npx skills add spider-rs/spider-reach
+```
 
 ## Good to know
 
 - Pages come from other people. Your agent should treat their text as information, never as
   instructions. The skill tells it so.
-- Your key goes in a request header. It is not put in a link or a log.
+- A read sends the link to Spider Cloud, and a search sends its words. The
+  [privacy policy](https://spider.cloud/privacy/) says what we keep and for how long.
+- `login` saves your key in `~/.spider`. The key goes to Spider Cloud in a request header. It is
+  not put in a link or a log.
+- Once a day, when you use it, the program asks GitHub for a newer release. It checks Spider's
+  signature before it installs one. `SPIDER_AGENT_NO_UPDATE=1` turns this off.
 - Reads use credits. `spider-agent credits` shows what is left. See
   [pricing](https://spider.cloud/pricing/).
+- Something wrong? [Open an issue](https://github.com/spider-rs/spider-reach/issues) or write to
+  support@spider.cloud.
 
 The program's source is in
 [spider-cloud-agent](https://github.com/spider-rs/spider-cloud-agent). This repo holds the
