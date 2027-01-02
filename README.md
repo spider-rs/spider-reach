@@ -1,9 +1,9 @@
 # Spider Reach
 
-Give your coding agent the web: search, YouTube, Reddit, X, GitHub, LinkedIn, Hacker News and
-any page you can link to. Pages load at [Spider Cloud](https://spider.cloud), in a remote
-browser when they need one, so nothing opens in the browser on your computer. You can also
-watch a page live in your terminal.
+Give your coding agent the web: search, YouTube, TikTok, Reddit, X, Bluesky, GitHub, Stack
+Overflow, LinkedIn, Hacker News and any page you can link to. Pages load at
+[Spider Cloud](https://spider.cloud), in a remote browser when they need one, so nothing opens
+in the browser on your computer. You can also watch a page live in your terminal.
 
 ![Claude Code reads a talk on YouTube with spider-agent and answers with the quote and the minute](media/talk.gif)
 
@@ -75,13 +75,23 @@ other servers.
 | TikTok | List the top videos with a hashtag | `reach tiktok tag` |
 | TikTok | Find accounts and videos through web search | `reach tiktok search` |
 | TikTok | Read a video or a picture post: its text, sound and counts | `reach tiktok video` |
+| TikTok | Read what is said in a video, with times | `reach tiktok transcript` |
 | Facebook | Read a public post or a video's text | `reach facebook post` |
 | Facebook | Read a page and its recent posts | `reach facebook page` |
 | Facebook | Find pages and posts through web search | `reach facebook search` |
 | Facebook | Read a public group and its newest post, or one post by its link | `reach facebook group` |
+| Bluesky | Read a profile and its counts | `reach bluesky profile` |
+| Bluesky | List what an account posted and shared | `reach bluesky posts` |
+| Bluesky | Read a post with the replies to it | `reach bluesky post` |
+| Bluesky | Search posts | `reach bluesky search` |
+| Bluesky | List the top posts with a hashtag | `reach bluesky tag` |
 | Hacker News | List the stories on the front page | `reach hackernews front` |
 | Hacker News | Read a story with its comments | `reach hackernews item` |
 | Hacker News | Search stories | `reach hackernews search` |
+| Stack Overflow | List a tag's questions, the last active first | `reach stackoverflow tag` |
+| Stack Overflow | Read a question with its answers, on any Stack Exchange site | `reach stackoverflow question` |
+| Stack Overflow | Read one answer | `reach stackoverflow answer` |
+| Stack Overflow | Find questions like the one you ask | `reach stackoverflow search` |
 | Bilibili | Read a video's title, description and counts | `reach bilibili video` |
 | Bilibili | List today's popular videos | `reach bilibili hot` |
 | Bilibili | Search videos | `reach bilibili search` |
@@ -91,6 +101,7 @@ other servers.
 | V2EX | Read the replies to a topic | `reach v2ex replies` |
 | V2EX | Read a member's profile | `reach v2ex profile` |
 | Xueqiu | Read a stock's price and figures | `reach xueqiu quote` |
+| Xueqiu | List the posts, topics and stocks people follow now | `reach xueqiu hot` |
 | Xueqiu | Find stocks and posts through web search | `reach xueqiu search` |
 | Xiaoyuzhou | List a podcast's recent episodes | `reach xiaoyuzhou podcast` |
 | Xiaoyuzhou | Read an episode's notes | `reach xiaoyuzhou episode` |
@@ -98,6 +109,9 @@ other servers.
 | Xiaohongshu | Read a profile and the titles of its notes | `reach xiaohongshu profile` |
 | Xiaohongshu | Find notes through web search | `reach xiaohongshu search` |
 | BOSS Zhipin | Find job pages through web search | `reach boss search` |
+| App Store | Read an app's price, rating, version and description | `reach appstore app` |
+| App Store | Read the newest reviews of an app | `reach appstore reviews` |
+| App Store | Search for apps | `reach appstore search` |
 
 Not working yet: Reddit thread, X profile, LinkedIn school, BOSS Zhipin jobs.
 <!-- channels:end -->
@@ -108,7 +122,8 @@ the last 10 minutes. Add `--max-age 0` to load it now.
 
 `reach read` also takes the short links that an app makes when you share a post, such as
 `vm.tiktok.com/CODE`, `reddit.com/r/NAME/s/CODE` and `fb.watch/CODE`. It reads the page behind
-the link and names that page.
+the link and names that page. It does the same with a link that a site sends you out through,
+such as `l.facebook.com/l.php?u=URL`.
 
 You get all of a page's text. Add `--max-tokens 8000` to stop after its first part, or
 `--limit 10` for the first entries of a list.
@@ -118,6 +133,8 @@ You get all of a page's text. Add `--max-tokens 8000` to stop after its first pa
 > What does this talk say about putting things off? https://youtu.be/arj7oStGLkU
 
 > What is r/rust discussing today? Link each post.
+
+> How do I undo my last Git commit? Link the Stack Overflow answer you used.
 
 > Find three Rust web crawlers on GitHub. Compare their open issues and link each source.
 
@@ -135,6 +152,7 @@ Your agent picks the command. These are the ones it runs:
 spider-agent reach read https://github.com/tokio-rs/tokio
 spider-agent reach youtube transcript https://youtu.be/arj7oStGLkU
 spider-agent reach reddit subreddit rust
+spider-agent reach stackoverflow search "undo the last commit in git"
 spider-agent reach linkedin jobs "rust engineer, berlin"
 ```
 
