@@ -17,7 +17,7 @@ A new shell does not keep the `export` line. If a later step says `command not f
 the program as `"$HOME/.local/bin/spider-agent"`. If the folder was not on the person's PATH,
 offer to add the `export` line to their shell profile, so they can run the commands too.
 
-You need 0.10.1 or later. If an older version is installed, run `spider-agent update`.
+You need 0.10.2 or later. If an older version is installed, run `spider-agent update`.
 
 ## 2. Read a first page
 
@@ -39,7 +39,8 @@ spider-agent login --device --no-wait
 ```
 
 It prints a link and a code. Give both to the person. They open the link, create an account
-or sign in, and approve the code. When they say it is done, run:
+or sign in, and approve the code. A new account gets 50,000 free credits, worth $5, if the
+signup passes Spider's checks. No card required. When they say it is done, run:
 
 ```bash
 spider-agent login --device --resume
