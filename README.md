@@ -154,8 +154,8 @@ Office file in Drive comes as its text, and a folder comes as the list of what i
 picture, a video or an archive has no text, so you get an error that says so.
 
 A notebook on GitHub, in a gist or in Colab comes as its text, its code and what the code
-printed. Its pictures are left out. Add `?plain=1` to its link to get the file itself. A gist
-comes as its files. For the comments on it, run `spider-agent reach web read URL`.
+printed. Its pictures are left out, and its `note` has the link that gives the file itself. A
+gist comes as its files. For the comments on it, run `spider-agent reach web read URL`.
 
 You get all of a page's text. Add `--max-tokens 8000` to stop after its first part, or
 `--limit 10` for the first entries of a list.
