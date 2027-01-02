@@ -7,7 +7,7 @@
     {
       "name": "spider-reach",
       "source": "./",
-      "description": "Search the web and read YouTube, Reddit, X, GitHub, LinkedIn, Hacker News and any link through a remote browser.",
+      "description": "Search the web and read YouTube, TikTok, Reddit, X, Bluesky, GitHub, Stack Overflow, LinkedIn, Hacker News and any link through a remote browser.",
       "category": "web",
       "license": "MIT"
     }
