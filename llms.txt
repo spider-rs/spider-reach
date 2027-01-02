@@ -1,6 +1,6 @@
 # Spider Reach
 
-> Lets a coding agent search the web and read YouTube, TikTok, Reddit, X, Bluesky, GitHub, Stack Overflow, LinkedIn, Hacker News and any link through a remote browser at Spider Cloud. One program, `spider-agent`, for macOS and Linux.
+> Lets a coding agent search the web and read YouTube, TikTok, Reddit, X, Bluesky, GitHub, Google Docs and Drive, Stack Overflow, LinkedIn, Hacker News and any link through a remote browser at Spider Cloud. One program, `spider-agent`, for macOS and Linux.
 
 - [Setup steps for an agent](https://raw.githubusercontent.com/spider-rs/spider-reach/main/install.md)
 - [Skill: which command to run](https://raw.githubusercontent.com/spider-rs/spider-reach/main/skills/spider-reach/SKILL.md)
