@@ -1,7 +1,7 @@
 # Spider Reach
 
-Give your coding agent the web: search, YouTube, TikTok, Reddit, X, Bluesky, GitHub, Stack
-Overflow, LinkedIn, Hacker News and any page you can link to. Pages load at
+Give your coding agent the web: search, YouTube, TikTok, Reddit, X, Bluesky, GitHub, Google
+Docs, Stack Overflow, LinkedIn, Hacker News and any page you can link to. Pages load at
 [Spider Cloud](https://spider.cloud), in a remote browser when they need one, so nothing opens
 in the browser on your computer. You can also watch a page live in your terminal.
 
@@ -44,10 +44,16 @@ other servers.
 | Web | Read any public page as markdown | `reach web read` |
 | Web | Search the web | `reach web search` |
 | GitHub | Read an issue with its comments | `reach github issue` |
+| GitHub | Read what a pull request changes, or what is between two branches | `reach github diff` |
+| GitHub | Read a commit's message and what it changes | `reach github commit` |
+| GitHub | Read a file as it is, or the lines a link points to | `reach github file` |
+| GitHub | Read the notebook on GitHub that a link opens in Colab or nbviewer | `reach github notebook` |
+| GitHub | Read a gist with each of its files | `reach github gist` |
 | GitHub | Read a pull request and its discussion | `reach github pr` |
 | GitHub | List the open issues of a repository | `reach github issues` |
 | GitHub | Read a repository's README | `reach github repo` |
 | GitHub | Search repositories | `reach github search` |
+| GitLab | Read a file as it is, or the lines a link points to | `reach gitlab file` |
 | YouTube | Read a video's title, channel, date, views and description | `reach youtube video` |
 | YouTube | Read what is said in a video, with times | `reach youtube transcript` |
 | YouTube | Search videos | `reach youtube search` |
@@ -112,21 +118,51 @@ other servers.
 | App Store | Read an app's price, rating, version and description | `reach appstore app` |
 | App Store | Read the newest reviews of an app | `reach appstore reviews` |
 | App Store | Search for apps | `reach appstore search` |
+| npm | Read a package: its version, what it needs and its readme | `reach npm package` |
+| npm | Search packages | `reach npm search` |
+| PyPI | Read a package: its version, what it needs and its readme | `reach pypi package` |
+| crates.io | Read a crate: its version, features and readme | `reach crates crate` |
+| crates.io | Search crates | `reach crates search` |
+| Apple's docs | Read a page of Apple's developer documentation | `reach apple docs` |
+| Google Docs | Read a document that its owner published as a page | `reach googledocs published` |
+| Google Docs | Read a sheet that its owner published as a page, as CSV | `reach googledocs published-sheet` |
+| Google Docs | Read a document that anyone with the link can open | `reach googledocs doc` |
+| Google Docs | Read a sheet of a spreadsheet that anyone with the link can open, as CSV | `reach googledocs sheet` |
+| Google Docs | Read a notebook in Colab that anyone with the link can open | `reach googledocs notebook` |
+| Google Docs | Read the words of a presentation that anyone with the link can open | `reach googledocs slides` |
+| Google Docs | Read a PDF, an Office file or a text in Google Drive that anyone with the link can open | `reach googledocs file` |
+| Google Docs | List what is in a Google Drive folder that anyone with the link can open | `reach googledocs folder` |
 
 Not working yet: Reddit thread, X profile, LinkedIn school, BOSS Zhipin jobs.
 <!-- channels:end -->
 
-Run `spider-agent reach channels` for the list your version has. A sign-in page or a human
-check comes back as an error that says so, not as the page. A page can be a stored copy from
-the last 10 minutes. Add `--max-age 0` to load it now.
+Run `spider-agent reach channels` for the list your version has. When the program recognizes a
+sign-in page or a human check, you get an error that says so and not that page. A page can be a
+stored copy from the last 10 minutes. Add `--max-age 0` to load it now.
 
 `reach read` also takes the short links that an app makes when you share a post, such as
 `vm.tiktok.com/CODE`, `reddit.com/r/NAME/s/CODE` and `fb.watch/CODE`. It reads the page behind
 the link and names that page. It does the same with a link that a site sends you out through,
 such as `l.facebook.com/l.php?u=URL`.
 
+A file, a diff or a document comes as its site keeps it, with every space and line. A link to
+a file on GitHub that ends in `#L10-L20` gives those lines. So does one on GitLab that ends in
+`#L10-20`, for files on gitlab.com and on the GitLab sites of GNOME, freedesktop.org and KDE.
+
+A link to Google Docs or Google Drive works when anyone with the link can open it. A PDF or an
+Office file in Drive comes as its text, and a folder comes as the list of what is in it. A
+picture, a video or an archive has no text, so you get an error that says so.
+
+A notebook on GitHub, in a gist or in Colab comes as its text, its code and what the code
+printed. Its pictures are left out. Add `?plain=1` to its link to get the file itself. A gist
+comes as its files. For the comments on it, run `spider-agent reach web read URL`.
+
 You get all of a page's text. Add `--max-tokens 8000` to stop after its first part, or
 `--limit 10` for the first entries of a list.
+
+Some pages have no text until their scripts have run. When one comes back with little more than
+its title, it is read once more in a browser, and that costs more. If the browser finds nothing
+more, a `note` says so.
 
 ## Ask for it in plain words
 
@@ -137,6 +173,14 @@ You get all of a page's text. Add `--max-tokens 8000` to stop after its first pa
 > How do I undo my last Git commit? Link the Stack Overflow answer you used.
 
 > Find three Rust web crawlers on GitHub. Compare their open issues and link each source.
+
+> What does this pull request change? https://github.com/serde-rs/serde/pull/2894/files
+
+> Read our spec and list the open questions. https://docs.google.com/document/d/ID/edit
+
+> Explain what this notebook does, step by step. https://colab.research.google.com/drive/ID
+
+> Which versions of React does the newest Next.js accept? Check its package on npm.
 
 > Read this company's LinkedIn page and its open jobs. What are they building next?
 
@@ -152,6 +196,8 @@ Your agent picks the command. These are the ones it runs:
 spider-agent reach read https://github.com/tokio-rs/tokio
 spider-agent reach youtube transcript https://youtu.be/arj7oStGLkU
 spider-agent reach reddit subreddit rust
+spider-agent reach read "https://github.com/tokio-rs/tokio/blob/master/tokio/src/lib.rs#L1-L40"
+spider-agent reach npm package next
 spider-agent reach stackoverflow search "undo the last commit in git"
 spider-agent reach linkedin jobs "rust engineer, berlin"
 ```

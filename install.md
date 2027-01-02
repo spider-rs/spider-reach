@@ -17,7 +17,7 @@ A new shell does not keep the `export` line. If a later step says `command not f
 the program as `"$HOME/.local/bin/spider-agent"`. If the folder was not on the person's PATH,
 offer to add the `export` line to their shell profile, so they can run the commands too.
 
-You need 0.11.0 or later. If an older version is installed, run `spider-agent update`.
+You need 0.12.0 or later. If an older version is installed, run `spider-agent update`.
 
 ## 2. Read a first page
 
